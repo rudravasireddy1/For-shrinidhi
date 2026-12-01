@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfc3f2">
+<title>A Letter For You ☺</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky1:#cfc3f2;--sky2:#d3e5f8;--sky3:#fbd9e5;--sky4:#fff6ea;
+  --hint:#6b5a8e;--glow:rgba(255,255,255,.75);--cloud:rgba(255,255,255,.7);
+  --paper:#fffdf8;--ink:#4a3a5c;--rose:#e0678e;--seal1:#f08aa8;--seal2:#c8416a;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--sky1:#2b2755;--sky2:#3a4a80;--sky3:#7a4d80;--sky4:#b58aa0;--hint:#f4e9ff;--glow:rgba(255,220,240,.25);--cloud:rgba(255,235,250,.22)}
+}
+:root[data-theme="dark"]{--sky1:#2b2755;--sky2:#3a4a80;--sky3:#7a4d80;--sky4:#b58aa0;--hint:#f4e9ff;--glow:rgba(255,220,240,.25);--cloud:rgba(255,235,250,.22)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 34%,var(--sky3) 70%,var(--sky4) 100%);
+  font-family:"Cormorant Garamond",Georgia,serif;color:var(--hint);-webkit-tap-highlight-color:transparent}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;left:-260px;background:var(--cloud);border-radius:999px;filter:blur(1.5px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:46%;aspect-ratio:1;left:14%;top:-52%}
+.cloud::after{width:34%;aspect-ratio:1;left:50%;top:-34%}
+@keyframes drift{to{transform:translateX(calc(100vw + 560px))}}
+.sp{position:absolute;color:#fff;text-shadow:0 0 8px #fff;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.15)}}
+.fl{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}50%{transform:translate(18px,-55vh) rotate(18deg)}90%{opacity:.6}100%{transform:translate(-14px,-115vh) rotate(-12deg);opacity:0}}
+
+.stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 24px 28px;gap:6px}
+.glow{position:absolute;width:min(110vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 66%);top:50%;left:50%;transform:translate(-50%,-56%);pointer-events:none}
+.bird{position:relative;animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-4px,4px) rotate(-1.8deg)}50%{transform:translate(6px,-16px) rotate(1.8deg)}}
+.pigeon{display:block;width:min(82vw,380px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;--flap:.85s;transition:transform .3s}
+.pigeon:focus-visible{outline:3px dashed var(--rose);outline-offset:6px;border-radius:40%}
+.pigeon svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 18px rgba(120,90,160,.22))}
+.wing{transform-box:view-box;transform-origin:115px 160px;animation:flap var(--flap) ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-14deg)}to{transform:rotate(32deg)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.pigeon.excited{--flap:.13s;animation:swoop 1s ease-in-out}
+@keyframes swoop{0%{transform:scale(1)}30%{transform:scale(.9) translateY(10px) rotate(-4deg)}60%{transform:scale(1.35) translateY(-24px) rotate(4deg)}100%{transform:scale(1.5) translateY(-40px);opacity:.15}}
+.hint{margin:0;max-width:19em;text-align:center;font-size:clamp(20px,5.4vw,25px);line-height:1.3;font-style:italic;font-weight:600;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
+  background:rgba(80,60,110,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;perspective:1300px}
+.overlay.open{opacity:1;visibility:visible;transition:opacity .5s}
+.card{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:26px 26px 30px;border-radius:28px;color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#fff 0%,#fff4f0 100%);
+  box-shadow:0 2px 0 #fff inset,0 30px 60px -12px rgba(90,50,120,.45),0 8px 18px rgba(224,103,142,.2);
+  transform-origin:50% 0;transform:rotateX(-82deg) scale(.82);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.25,1),opacity .5s}
+.overlay.open .card{transform:none;opacity:1;transition-delay:.1s}
+.seal{width:58px;height:58px;margin:2px auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--seal1),var(--seal2));box-shadow:0 5px 10px rgba(200,65,106,.4),inset 0 -3px 5px rgba(120,20,50,.3);animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.seal svg{width:26px;height:26px}
+h1{margin:6px 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(30px,9vw,38px);line-height:1.1;color:#6a4a86}
+.msg{margin:0;font-family:Caveat,"Segoe Script",cursive;font-weight:500;font-size:clamp(24px,6.6vw,28px);line-height:1.45;white-space:pre-line;text-align:left}
+.div{margin:18px 0 8px;color:var(--rose);letter-spacing:.5em;font-size:15px}
+.sig{margin:0;font-family:Caveat,"Segoe Script",cursive;font-weight:600;font-size:32px;text-align:right;color:var(--rose)}
+.close{position:sticky;top:0;float:right;margin:-12px -14px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:rgba(224,103,142,.12);color:var(--rose);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.close:focus-visible{outline:3px dashed var(--rose)}
+@media (prefers-reduced-motion:reduce){
+  .bird,.hint,.seal,.eyes,.cloud,.fl,.sp{animation:none}
+  .wing{animation-duration:2s}
+  .pigeon.excited{animation:none}
+  .card{transition:opacity .3s;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="bird">
+    <button class="pigeon" id="pigeon" aria-label="Tap the pigeon to open its letter">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8ff"/><stop offset="1" stop-color="#e3d9f4"/></linearGradient>
+          <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0eafb"/><stop offset="1" stop-color="#cfc1ec"/></linearGradient>
+          <linearGradient id="nk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bcd4f3"/><stop offset=".5" stop-color="#e3b9e8"/><stop offset="1" stop-color="#f6bcd2"/></linearGradient>
+        </defs>
+        <!-- tail + feet -->
+        <path d="M128 222 L150 272 L172 222 Z" fill="#cbbde8" stroke="#cbbde8" stroke-width="8" stroke-linejoin="round"/>
+        <ellipse cx="132" cy="236" rx="9" ry="4" fill="#f4a6a0"/><ellipse cx="168" cy="236" rx="9" ry="4" fill="#f4a6a0"/>
+        <!-- wings -->
+        <g class="wing"><path d="M115 175 C75 178 28 150 18 100 C16 88 30 84 38 94 C55 118 85 128 118 140 Z" fill="url(#wg)" stroke="#c4b4e8" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 102 C54 124 80 136 106 146 M30 116 C48 136 75 150 108 158" stroke="#b9a7e2" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+        <g transform="translate(300 0) scale(-1 1)"><g class="wing"><path d="M115 175 C75 178 28 150 18 100 C16 88 30 84 38 94 C55 118 85 128 118 140 Z" fill="url(#wg)" stroke="#c4b4e8" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 102 C54 124 80 136 106 146 M30 116 C48 136 75 150 108 158" stroke="#b9a7e2" stroke-width="2.5" stroke-linecap="round" fill="none"/></g></g>
+        <!-- body, head -->
+        <ellipse cx="150" cy="178" rx="72" ry="58" fill="url(#bd)" stroke="#d8cbef" stroke-width="2.5"/>
+        <ellipse cx="150" cy="192" rx="44" ry="34" fill="#fff" opacity=".6"/>
+        <ellipse cx="150" cy="140" rx="46" ry="19" fill="url(#nk)" opacity=".85"/>
+        <circle cx="150" cy="100" r="47" fill="url(#bd)" stroke="#d8cbef" stroke-width="2.5"/>
+        <!-- face -->
+        <g class="eyes"><circle cx="130" cy="98" r="8.5" fill="#3a2d4a"/><circle cx="170" cy="98" r="8.5" fill="#3a2d4a"/>
+          <circle cx="133" cy="94.5" r="3.2" fill="#fff"/><circle cx="173" cy="94.5" r="3.2" fill="#fff"/><circle cx="128" cy="101" r="1.5" fill="#fff"/><circle cx="168" cy="101" r="1.5" fill="#fff"/></g>
+        <ellipse cx="112" cy="114" rx="10" ry="6.5" fill="#ffadc4" opacity=".7"/><ellipse cx="188" cy="114" rx="10" ry="6.5" fill="#ffadc4" opacity=".7"/>
+        <path d="M141 108 L159 108 L150 124 Z" fill="#f8b79a" stroke="#f8b79a" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M144 112 L156 112" stroke="#ec9c7d" stroke-width="2" stroke-linecap="round"/>
+        <!-- tiny tuft -->
+        <path d="M146 54 C142 42 154 38 152 48 C158 42 164 48 154 56 Z" fill="#efe7fb" stroke="#d8cbef" stroke-width="2" stroke-linejoin="round"/>
+        <!-- plain envelope held in beak -->
+        <g transform="rotate(-6 150 150)"><rect x="126" y="126" width="48" height="34" rx="5" fill="#fffaf3" stroke="#ecc9d8" stroke-width="2"/>
+          <path d="M127 129 L150 146 L173 129" fill="none" stroke="#ecc9d8" stroke-width="2" stroke-linejoin="round"/></g>
+      </svg>
+    </button>
+  </div>
+  <p class="hint" id="hint">Aap kehti thi ki pigeon kharidne ke liye, ye lijiye pigeon ko hi code kar diya maine aapke liye, Shrinidhi ♡<br><small style="font-size:.8em;opacity:.85">tap the pigeon to open its letter</small></p>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ttl" aria-hidden="true">
+  <article class="card" id="card">
+    <button class="close" id="close" aria-label="Close letter">×</button>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff4f6"/><circle cx="9" cy="10" r="1.3" fill="#c8416a"/><circle cx="15" cy="10" r="1.3" fill="#c8416a"/><path d="M7.8 13.5 C9 17 15 17 16.2 13.5" stroke="#c8416a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <!-- ✎ EDIT BELOW: title, message, signature -->
+    <h1 id="ttl">A Letter For You ☺</h1>
+    <p class="msg">DIKHIYE JANAB! Aapki awaaz aur aapke messages dekhne ke liye bahut farak padta hai. There is some magic in your voice ki mere jaise aadmi ko bhi itna farak padne laga hai.
+
+Toh farak toh bahut bahut hi jyada farak padta hai ji. You’re the colour which fills a life full of darkness 🎨</p>
+    <div class="div" aria-hidden="true">❀ ☺ ❀</div>
+    <p class="sig">Rudra</p>
+  </article>
+</div>
+
+<script>
+(function(){
+  var sky=document.getElementById('sky'),R=Math.random;
+  function el(c,css,txt){var d=document.createElement('div');d.className=c;d.style.cssText=css;if(txt)d.textContent=txt;sky.appendChild(d);}
+  for(var i=0;i<6;i++){var w=120+R()*120;el('cloud','width:'+w+'px;height:'+w*.3+'px;top:'+(4+R()*80)+'%;animation-duration:'+(70+R()*70)+'s;animation-delay:-'+(R()*120)+'s;opacity:'+(.6+R()*.4));}
+  for(i=0;i<22;i++){el('sp','left:'+R()*100+'%;top:'+R()*92+'%;font-size:'+(8+R()*12)+'px;animation-duration:'+(2.5+R()*3)+'s;animation-delay:-'+R()*5+'s','✦');}
+  var sy=['♡','✿','♡','·','❀'],cols=['#f6a6c1','#ffffff','#c9b6ef','#f6a6c1'];
+  for(i=0;i<12;i++){el('fl','left:'+R()*96+'%;font-size:'+(12+R()*14)+'px;color:'+cols[i%4]+';animation-duration:'+(11+R()*10)+'s;animation-delay:-'+R()*18+'s',sy[i%5]);}
+
+  var pigeon=document.getElementById('pigeon'),overlay=document.getElementById('overlay'),close=document.getElementById('close'),hint=document.getElementById('hint'),busy=false,opened=false;
+  function open(){
+    if(busy)return;busy=true;pigeon.classList.add('excited');
+    setTimeout(function(){
+      overlay.setAttribute('aria-hidden','false');overlay.classList.add('open');
+      document.getElementById('card').scrollTop=0;
+      setTimeout(function(){close.focus({preventScroll:true});},500);
+    },850);
+  }
+  function shut(){
+    if(!overlay.classList.contains('open'))return;
+    overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');
+    pigeon.classList.remove('excited');busy=false;
+    if(!opened){opened=true;hint.textContent='Tap the pigeon to read it again ♡';}
+    pigeon.focus({preventScroll:true});
+  }
+  pigeon.addEventListener('click',open);
+  close.addEventListener('click',shut);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+})();
+</script>
+</body>
+</html>
